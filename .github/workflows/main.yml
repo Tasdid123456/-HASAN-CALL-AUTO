@@ -62,23 +62,26 @@ jobs:
                   draw.ellipse([px//3, px//3, px - px//3, px - px//3], fill=(22, 163, 74, 255))
               img.save(f"app/src/main/res/mipmap-{d}/ic_launcher.png")
               img.save(f"app/src/main/res/mipmap-{d}/ic_launcher_round.png")
-              if "true" == "true":
-                  img.save(f"admin_app/src/main/res/mipmap-{d}/ic_launcher.png")
-                  img.save(f"admin_app/src/main/res/mipmap-{d}/ic_launcher_round.png")
+              img.save(f"admin_app/src/main/res/mipmap-{d}/ic_launcher.png")
+              img.save(f"admin_app/src/main/res/mipmap-{d}/ic_launcher_round.png")
           PY
 
       - name: 06. Build Debug APKs (Main App + Admin App)
         run: |
+          if [ ! -f "app/build.gradle" ] && [ -f ".github/workflows/app/build.gradle" ]; then
+            mkdir -p app
+            cp .github/workflows/app/build.gradle app/build.gradle
+          fi
           if [ ! -f "app/build.gradle" ]; then
             echo "=== FILES IN REPO ==="
             find . -maxdepth 5 -not -path './.git*' | sort
-            echo "::error::Missing app/build.gradle! Please upload Main App files (05-17, 22, 23) at exact paths."
+            echo "::error::Missing app/build.gradle!"
             exit 1
           fi
           if [ ! -f "admin_app/build.gradle" ]; then
             echo "=== FILES IN REPO ==="
             find . -maxdepth 5 -not -path './.git*' | sort
-            echo "::error::Missing admin_app/build.gradle! Please upload Admin App files (18-21) at exact paths."
+            echo "::error::Missing admin_app/build.gradle!"
             exit 1
           fi
           gradle :app:assembleDebug :admin_app:assembleDebug --no-daemon --stacktrace
