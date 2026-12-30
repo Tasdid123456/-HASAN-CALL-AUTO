@@ -93,7 +93,7 @@ public class HasanMickInjector {
         return "(function(){" +
             "if(window.HasanMickNative&&window.HasanMickNative.onCallDetected){window.HasanMickNative.onCallDetected(true);}" +
             "var kws=['join call','join','answer','accept','audio call','start audio call','voice call','কলে যোগ','কল','উত্তর'];" +
-            "var btns=Array.from(document.querySelectorAll('button,[role="button"]'));" +
+            "var btns=Array.from(document.querySelectorAll('button,[role=button]'));" +
             "for(var i=0;i<btns.length;i++){" +
             "var t=((btns[i].innerText||'')+' '+(btns[i].getAttribute('aria-label')||'')).toLowerCase().trim();" +
             "for(var j=0;j<kws.length;j++){if(t.indexOf(kws[j])!==-1&&t.indexOf('end')===-1&&t.indexOf('leave')===-1){btns[i].click();return 'JOINED:'+t;}}" +
@@ -103,7 +103,7 @@ public class HasanMickInjector {
     public String getEndCallJs() {
         return "(function(){" +
             "var kws=['end call','leave call','hang up','decline','leave','কল শেষ','কেটে দিন'];" +
-            "var btns=Array.from(document.querySelectorAll('button,[role="button"]'));" +
+            "var btns=Array.from(document.querySelectorAll('button,[role=button]'));" +
             "for(var i=0;i<btns.length;i++){" +
             "var t=((btns[i].innerText||'')+' '+(btns[i].getAttribute('aria-label')||'')).toLowerCase().trim();" +
             "for(var j=0;j<kws.length;j++){if(t.indexOf(kws[j])!==-1){btns[i].click();return 'ENDED:'+t;}}" +
