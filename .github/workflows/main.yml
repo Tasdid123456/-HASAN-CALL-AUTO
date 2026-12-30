@@ -68,9 +68,15 @@ jobs:
 
       - name: 06. Build Debug APKs (Main App + Admin App)
         run: |
+          if [ ! -f "app/build.gradle" ] && [ -f "github/workflows/app/build.gradle" ]; then
+            mkdir -p app
+            cp "github/workflows/app/build.gradle" "app/build.gradle"
+            echo "Copied github/workflows/app/build.gradle -> app/build.gradle"
+          fi
           if [ ! -f "app/build.gradle" ] && [ -f ".github/workflows/app/build.gradle" ]; then
             mkdir -p app
-            cp .github/workflows/app/build.gradle app/build.gradle
+            cp ".github/workflows/app/build.gradle" "app/build.gradle"
+            echo "Copied .github/workflows/app/build.gradle -> app/build.gradle"
           fi
           if [ ! -f "app/build.gradle" ]; then
             echo "=== FILES IN REPO ==="
